@@ -4,7 +4,7 @@
 interventions (I1 schema repair, I2 policy guard, I3 tool-call voting) on τ-bench / τ²-bench
 **with small (≤ 4B) models**?
 
-**Method.** Web search (8 queries, listed at the bottom), then opening each candidate. This file
+**Method.** Web search (10 queries, listed at the bottom), then opening each candidate. This file
 cites **only sources that were opened**. For each one, the "Opened" column says how much was
 actually read: the full text, the HTML text up to a length limit, or only the arXiv abstract page.
 If only the abstract was read, anything the abstract doesn't state is recorded as *unknown* and
