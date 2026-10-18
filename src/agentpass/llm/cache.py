@@ -59,7 +59,7 @@ class DiskCache:
 
     def get(self, key: str) -> dict[str, Any] | None:
         p = self._path(key)
-        return json.loads(p.read_text()) if p.exists() else None  # type: ignore[no-any-return]
+        return json.loads(p.read_text()) if p.exists() else None
 
     def put(self, key: str, value: dict[str, Any]) -> None:
         p = self._path(key)
@@ -72,14 +72,14 @@ class DiskCache:
 def _retry_after(err: Exception) -> float | None:
     headers = getattr(getattr(err, "response", None), "headers", None) or {}
     try:
-        return float(headers.get("retry-after"))
+        return float(str(headers.get("retry-after")))
     except (TypeError, ValueError):
         return None
 
 
 def cached_completion(
     cache: DiskCache,
-    inner: Callable[..., Any] = litellm.completion,
+    inner: Callable[..., Any] | None = None,
     offline: bool = False,
     max_attempts: int = 8,
     sleep: Callable[[float], None] = time.sleep,
@@ -98,7 +98,7 @@ def cached_completion(
                 for attempt in range(max_attempts):
                     t0 = time.perf_counter()
                     try:
-                        resp = inner(**call, num_retries=0)
+                        resp = (inner or litellm.completion)(**call, num_retries=0)
                         break
                     except TRANSIENT as e:
                         if attempt == max_attempts - 1:
@@ -117,8 +117,10 @@ def cached_completion(
     return completion
 
 
-def install(cache: DiskCache, offline: bool = False) -> None:
+def install(
+    cache: DiskCache, offline: bool = False, inner: Callable[..., Any] | None = None
+) -> None:
     """Route all tau2 LLM calls through the cache."""
     import tau2.utils.llm_utils as llm_utils
 
-    llm_utils.completion = cached_completion(cache, offline=offline)
+    llm_utils.completion = cached_completion(cache, inner=inner, offline=offline)

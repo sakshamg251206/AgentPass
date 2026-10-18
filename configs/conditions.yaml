@@ -1,0 +1,3 @@
+# condition name -> registered agent factory
+base: agentpass.agents.base:create_base_agent
+i1: agentpass.agents.schema_repair:create_schema_repair_agent

@@ -20,7 +20,9 @@ class ScriptedAgent(HalfDuplexAgent[list[Any]]):
     def __init__(self, tools: Any, domain_policy: str, task: Task) -> None:
         super().__init__(tools=tools, domain_policy=domain_policy)
         crit = task.evaluation_criteria
-        self.actions = [a for a in (crit.actions or []) if a.requestor == "assistant"] if crit else []
+        self.actions = (
+            [a for a in (crit.actions or []) if a.requestor == "assistant"] if crit else []
+        )
         self.info = list(crit.communicate_info or []) if crit else []
 
     def get_init_state(self, message_history: Any = None) -> list[Any]:

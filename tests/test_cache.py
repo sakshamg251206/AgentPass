@@ -54,7 +54,7 @@ def test_transport_args_not_in_key() -> None:
 
 
 def test_retries_rate_limit_then_succeeds(tmp_path: Path) -> None:
-    llm, waits = FakeLLM(fail_times=2), []
+    llm, waits = FakeLLM(fail_times=2), list[float]()
     f = cached_completion(DiskCache(tmp_path), inner=llm, sleep=waits.append)
     assert f(**REQ).choices[0].message.content == "seed=1"
     assert llm.calls == 3 and waits == [2.0, 4.0]
@@ -90,7 +90,9 @@ def test_offline_mode_raises_on_miss_and_replays_hits(tmp_path: Path) -> None:
 
 
 def test_retry_after_header_is_honoured(tmp_path: Path) -> None:
-    resp = httpx.Response(429, headers={"retry-after": "7"}, request=httpx.Request("POST", "http://x"))
+    resp = httpx.Response(
+        429, headers={"retry-after": "7"}, request=httpx.Request("POST", "http://x")
+    )
     state = {"n": 0}
 
     def flaky(**kwargs: Any) -> ModelResponse:

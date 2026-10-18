@@ -1,0 +1,27 @@
+# Agent models are served locally by LocalServe (OpenAI-compatible gateway, ../LocalServer).
+agents:
+  qwen3-1.7b:
+    llm: openai/qwen3-1.7b-q8_0   # LocalServe recommendation (best quality, 2.2 GB)
+    llm_args:
+      api_base: http://127.0.0.1:8000/v1
+      api_key: local
+      temperature: 0.0
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  qwen3-4b:
+    llm: openai/qwen3-4b-q5_k_m
+    llm_args:
+      api_base: http://127.0.0.1:8000/v1
+      api_key: local
+      temperature: 0.0
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  fake:  # offline smoke tests only; never reported
+    llm: fake/fake
+    llm_args: {temperature: 0.0}
+
+# One fixed user simulator for every condition. Spec asked for Groq llama-3.3-70b-versatile,
+# which Groq shut down on 2026-08-16; Groq's named replacement is openai/gpt-oss-120b (free tier).
+user:
+  llm: groq/openai/gpt-oss-120b
+  llm_args:
+    temperature: 1.0
+    reasoning_effort: low

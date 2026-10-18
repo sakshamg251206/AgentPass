@@ -57,9 +57,7 @@ def build_validators(tools: list[Tool]) -> dict[str, Draft202012Validator]:
     }
 
 
-def validate_calls(
-    msg: AssistantMessage, validators: dict[str, Draft202012Validator]
-) -> list[str]:
+def validate_calls(msg: AssistantMessage, validators: dict[str, Draft202012Validator]) -> list[str]:
     errors = []
     for tc in msg.tool_calls or []:
         v = validators.get(tc.name)
@@ -102,8 +100,9 @@ class SchemaRepairAgent(TracedLLMAgent):
             if msg is not None and msg.tool_calls:
                 # Keep the message format valid: every tool call gets a tool response.
                 feedback: list[Any] = [msg] + [
-                    ToolMessage(id=tc.id, role="tool", content=note, requestor="assistant",
-                                error=True)
+                    ToolMessage(
+                        id=tc.id, role="tool", content=note, requestor="assistant", error=True
+                    )
                     for tc in msg.tool_calls
                 ]
             else:

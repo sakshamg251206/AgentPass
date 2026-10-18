@@ -37,9 +37,16 @@ strict = true
 python_version = "3.12"
 files = ["src", "tests", "scripts"]
 
+# Third-party packages without (complete) type information: treat as Any.
 [[tool.mypy.overrides]]
-module = ["tau2.*", "litellm.*", "matplotlib.*", "scipy.*"]
+module = ["tau2.*", "litellm.*", "matplotlib.*", "scipy.*", "pandas.*"]
 ignore_missing_imports = true
+follow_imports = "skip"
+
+# Agents and fakes must subclass tau2 classes, which are Any to mypy.
+[[tool.mypy.overrides]]
+module = ["agentpass.agents.*", "fakes", "test_e2e_mock"]
+disallow_subclassing_any = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

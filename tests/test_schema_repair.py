@@ -20,7 +20,9 @@ from agentpass.tracing import otel
 GOOD = {"user_id": "user_1", "title": "Buy milk"}
 
 
-def _resp(name: str | None = None, args: str | None = None, text: str | None = None) -> ModelResponse:
+def _resp(
+    name: str | None = None, args: str | None = None, text: str | None = None
+) -> ModelResponse:
     msg: dict[str, Any] = {"role": "assistant", "content": text}
     if name is not None:
         msg["tool_calls"] = [
@@ -58,7 +60,9 @@ def _agent(tools: list[Any]) -> SchemaRepairAgent:
 def _call(name: str, args: dict[str, Any], tools: list[Any]) -> list[str]:
     from tau2.data_model.message import AssistantMessage, ToolCall
 
-    msg = AssistantMessage(role="assistant", tool_calls=[ToolCall(id="1", name=name, arguments=args)])
+    msg = AssistantMessage(
+        role="assistant", tool_calls=[ToolCall(id="1", name=name, arguments=args)]
+    )
     return validate_calls(msg, build_validators(tools))
 
 
@@ -110,15 +114,22 @@ def test_never_retries_more_than_once(tools: list[Any], fake: Scripted) -> None:
     bad = json.dumps({"user_id": "user_1"})
     fake.responses = [_resp("create_task", bad), _resp("create_task", bad), _resp(text="unused")]
     agent = _agent(tools)
-    out, _ = agent.generate_next_message(UserMessage(role="user", content="hi"), agent.get_init_state())
+    out, _ = agent.generate_next_message(
+        UserMessage(role="user", content="hi"), agent.get_init_state()
+    )
     assert len(fake.requests) == 2
     assert out.tool_calls[0].arguments == {"user_id": "user_1"}  # passed through to the env
 
 
 def test_unparseable_json_is_repaired(tools: list[Any], fake: Scripted) -> None:
-    fake.responses = [_resp("create_task", '{"user_id": "user_1", "title":'), _resp("create_task", json.dumps(GOOD))]
+    fake.responses = [
+        _resp("create_task", '{"user_id": "user_1", "title":'),
+        _resp("create_task", json.dumps(GOOD)),
+    ]
     agent = _agent(tools)
-    out, _ = agent.generate_next_message(UserMessage(role="user", content="hi"), agent.get_init_state())
+    out, _ = agent.generate_next_message(
+        UserMessage(role="user", content="hi"), agent.get_init_state()
+    )
     assert out.tool_calls[0].arguments == GOOD
     assert "not valid JSON" in json.dumps(fake.requests[1]["messages"])
 
@@ -144,4 +155,4 @@ def test_repair_is_traced(tools: list[Any], fake: Scripted, tmp_path: Path) -> N
     names = [s["name"] for s in spans]
     assert names.count("i1.repair") == 1 and "agent.turn" in names and "tool.call" in names
     repair = next(s for s in spans if s["name"] == "i1.repair")
-    assert repair["attributes"]["i1.repaired"] is True  # type: ignore[index]
+    assert repair["attributes"]["i1.repaired"] is True

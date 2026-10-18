@@ -1,0 +1,6 @@
+mock:
+  task_ids: all       # all 10 tasks
+retail:
+  split: test         # tau2's own held-out split (40 tasks); STRONG scope draws 30 of them
+  n: 30
+  seed: 20261018

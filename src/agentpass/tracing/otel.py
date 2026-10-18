@@ -16,7 +16,7 @@ import json
 import threading
 from collections.abc import Sequence
 from pathlib import Path
-from typing import IO
+from typing import IO, Any
 
 from opentelemetry import trace
 from opentelemetry.sdk.trace import ReadableSpan, TracerProvider
@@ -35,9 +35,7 @@ def span_to_dict(s: ReadableSpan) -> dict[str, object]:
         "end_ns": s.end_time,
         "status": s.status.status_code.name,
         "attributes": dict(s.attributes or {}),
-        "events": [
-            {"name": e.name, "attributes": dict(e.attributes or {})} for e in s.events
-        ],
+        "events": [{"name": e.name, "attributes": dict(e.attributes or {})} for e in s.events],
     }
 
 
@@ -84,5 +82,5 @@ def setup() -> JsonlExporter:
     return _exporter
 
 
-def read_spans(path: Path) -> list[dict[str, object]]:
+def read_spans(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
