@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.metadata as md
 import json
 import platform
@@ -32,9 +33,37 @@ def hardware() -> dict[str, str]:
     }
 
 
+def source_hashes(root: Path = Path(".")) -> dict[str, str]:
+    """Fingerprint source/configs used for new runs, including uncommitted files."""
+    files = [
+        *root.glob("src/**/*.py"),
+        *root.glob("scripts/*.py"),
+        *root.glob("configs/*.yaml"),
+        root / "pyproject.toml",
+        root / "uv.lock",
+        root / ".python-version",
+    ]
+    return {
+        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(files)
+        if p.is_file()
+    }
+
+
+def without_credentials(metadata: dict[str, Any]) -> dict[str, Any]:
+    """Omit explicit credential fields from nested model arguments and headers."""
+    private = {"api_key", "authorization", "access_token", "secret_key", "password", "token"}
+    return {
+        key: without_credentials(value) if isinstance(value, dict) else value
+        for key, value in metadata.items()
+        if key.lower().replace("-", "_") not in private
+    }
+
+
 def build(run_meta: dict[str, Any]) -> dict[str, Any]:
     return {
         "created_utc": datetime.now(UTC).isoformat(),
+        "source_sha256": source_hashes(),
         "git_commit": _cmd("git", "rev-parse", "HEAD"),
         "git_dirty": bool(_cmd("git", "status", "--porcelain", "--untracked-files=no")),
         "python": platform.python_version(),
@@ -48,7 +77,7 @@ def build(run_meta: dict[str, Any]) -> dict[str, Any]:
         },
         "data": data.fetch(),
         "user_sim_error_rule_version": RULE_VERSION,
-        **run_meta,
+        **without_credentials(run_meta),
     }
 
 
@@ -57,5 +86,24 @@ def update(run_dir: Path, condition: str, run_meta: dict[str, Any]) -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     path = run_dir / "manifest.json"
     m = json.loads(path.read_text()) if path.exists() else {}
-    m.setdefault("conditions", {})[condition] = build(run_meta)
-    path.write_text(json.dumps(m, indent=2, default=str))
+    conditions = m.setdefault("conditions", {})
+    run_meta = without_credentials(run_meta)
+    candidate = build(run_meta)
+    if condition in conditions:
+        provenance = (
+            "source_sha256",
+            "packages",
+            "data",
+            "benchmark",
+            "user_sim_error_rule_version",
+            "python",
+        )
+        changed = [k for k, v in run_meta.items() if conditions[condition].get(k) != v]
+        changed += [k for k in provenance if conditions[condition].get(k) != candidate.get(k)]
+        if changed:
+            raise ValueError(f"Resume changes {changed}; use a new run ID")
+        return
+    conditions[condition] = candidate
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(m, indent=2, default=str))
+    temporary.replace(path)
