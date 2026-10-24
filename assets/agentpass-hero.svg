@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title description">
+  <title id="title">AgentPass — reliability beyond a single successful run</title>
+  <desc id="description">Small-model tool-calling evaluation. Seeded trials, pass^k metrics, inspectable traces and reproducible evidence.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07090c"/>
+      <stop offset="0.62" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#1a1440"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#39d98a" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#39d98a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bounds"><rect width="1280" height="360" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1280" height="360" fill="url(#background)"/>
+    <circle cx="1140" cy="60" r="300" fill="url(#glow)"/>
+    <path d="M790 0V360M886 0V360M982 0V360M1078 0V360M1174 0V360M790 72H1280M790 144H1280M790 216H1280M790 288H1280" stroke="#a78bfa" stroke-opacity="0.06"/>
+    <rect x="1" y="1" width="1278" height="358" rx="21" fill="none" stroke="#1d2a24" stroke-width="2"/>
+    <rect x="1" y="1" width="6" height="358" fill="#39d98a"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+      <text x="48" y="53" fill="#39d98a" font-size="15" letter-spacing="2">ML SYSTEMS · AGENT EVALUATION</text>
+    </g>
+    <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif">
+      <text x="44" y="141" fill="#e8f0ec" font-size="76" font-weight="800" letter-spacing="-3">AgentPass</text>
+      <text x="48" y="191" fill="#e8f0ec" font-size="25" font-weight="600">Reliability beyond a single successful run.</text>
+      <text x="48" y="230" fill="#9aa7a1" font-size="20">Small local agents. Repeated trials. Inspectable evidence.</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14">
+      <rect x="48" y="269" width="112" height="31" rx="15" fill="#39d98a" fill-opacity="0.08" stroke="#39d98a" stroke-opacity="0.4"/>
+      <text x="104" y="289" fill="#e8f0ec" text-anchor="middle">pass^k</text>
+      <rect x="172" y="269" width="142" height="31" rx="15" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-opacity="0.4"/>
+      <text x="243" y="289" fill="#e8f0ec" text-anchor="middle">OTel traces</text>
+      <rect x="326" y="269" width="160" height="31" rx="15" fill="#39d98a" fill-opacity="0.08" stroke="#39d98a" stroke-opacity="0.4"/>
+      <text x="406" y="289" fill="#e8f0ec" text-anchor="middle">Seeded trials</text>
+    </g>
+    <rect x="819" y="64" width="414" height="232" rx="16" fill="#0d1117" stroke="#293331"/>
+    <circle cx="842" cy="87" r="4" fill="#39d98a"/>
+    <text x="856" y="92" fill="#9aa7a1" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">experiment / evidence</text>
+    <line x1="839" y1="107" x2="1212" y2="107" stroke="#1d2a24"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16">
+      <text x="843" y="141" fill="#a78bfa">01</text><text x="884" y="141" fill="#e8f0ec">Run matched conditions</text>
+      <text x="843" y="179" fill="#a78bfa">02</text><text x="884" y="179" fill="#e8f0ec">Measure repeated success</text>
+      <text x="843" y="217" fill="#a78bfa">03</text><text x="884" y="217" fill="#e8f0ec">Inspect every failure</text>
+      <text x="843" y="267" fill="#39d98a" font-size="13">RAW RECORDS → AUDIT → REPORT</text>
+    </g>
+  </g>
+</svg>
