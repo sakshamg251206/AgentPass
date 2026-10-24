@@ -1,0 +1,524 @@
+{
+  "run_id": "min-mock-qwen3-1.7b",
+  "conditions": {
+    "base": {
+      "n_records": 40,
+      "missing_trials": [],
+      "expected_records": 40,
+      "n_tasks": 10,
+      "passk": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "passk_curve": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^3": {
+          "mean": 0.45,
+          "ci95": [
+            0.175,
+            0.725
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "passk_usersim_as_failure": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "per_task_successes": {
+        "create_task_1": [
+          4,
+          2
+        ],
+        "create_task_1_nl_eval": [
+          4,
+          3
+        ],
+        "create_task_1_with_env_assertions": [
+          4,
+          2
+        ],
+        "impossible_task_1": [
+          4,
+          3
+        ],
+        "update_task_1": [
+          4,
+          4
+        ],
+        "update_task_with_history_and_env_assertions": [
+          4,
+          4
+        ],
+        "update_task_with_initialization_actions": [
+          4,
+          4
+        ],
+        "update_task_with_initialization_data": [
+          4,
+          0
+        ],
+        "update_task_with_message_history": [
+          4,
+          4
+        ],
+        "update_task_with_user_tools": [
+          4,
+          0
+        ]
+      },
+      "terminations": {
+        "user_stop": 39,
+        "too_many_errors": 1
+      },
+      "user_sim_errors": {},
+      "agent_crashes": 0,
+      "cost_per_task": {
+        "llm_cache_hits": {
+          "mean": 1.1,
+          "ci95": [
+            0.0,
+            2.7
+          ]
+        },
+        "llm_live_calls": {
+          "mean": 5.475,
+          "ci95": [
+            3.15,
+            7.95
+          ]
+        },
+        "llm_cache_unknown": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "live_llm_seconds": {
+          "mean": 4.581526777076578,
+          "ci95": [
+            2.3255974464059546,
+            7.570200078984625
+          ]
+        },
+        "agent_llm_calls": {
+          "mean": 3.4,
+          "ci95": [
+            2.475,
+            4.7
+          ]
+        },
+        "agent_prompt_tokens": {
+          "mean": 3112.675,
+          "ci95": [
+            1980.624375,
+            4898.879999999996
+          ]
+        },
+        "agent_completion_tokens": {
+          "mean": 121.075,
+          "ci95": [
+            74.925,
+            197.525625
+          ]
+        },
+        "agent_llm_seconds": {
+          "mean": 3.4217001894503483,
+          "ci95": [
+            2.1205778040752192,
+            5.539925777935613
+          ]
+        },
+        "user_llm_calls": {
+          "mean": 3.175,
+          "ci95": [
+            2.55,
+            3.85
+          ]
+        },
+        "agent_turns": {
+          "mean": 3.4,
+          "ci95": [
+            2.475,
+            4.7
+          ]
+        },
+        "i1_repairs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "i1_repaired": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wall_seconds": {
+          "mean": 9.07430085627566,
+          "ci95": [
+            4.947379117614801,
+            13.507473494457551
+          ]
+        }
+      },
+      "trace_accounting": {
+        "cache_hits": 44,
+        "live_calls": 219,
+        "unknown_cache_status": 0,
+        "missing_traces": 0,
+        "cache_hit_rate": 0.16730038022813687
+      },
+      "manifest": {
+        "agent_llm": "openai/qwen3-1.7b-q8_0",
+        "user_llm": "groq/openai/gpt-oss-120b",
+        "agent_temperature": 0.0,
+        "user_temperature": 1.0,
+        "trial_seeds": [
+          626729,
+          373753,
+          361454,
+          1567
+        ],
+        "git_commit": "9df021ab3bab67e7b7bdc01a5742a8dc2d59ead3"
+      }
+    },
+    "i1": {
+      "n_records": 40,
+      "missing_trials": [],
+      "expected_records": 40,
+      "n_tasks": 10,
+      "passk": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "passk_curve": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^3": {
+          "mean": 0.45,
+          "ci95": [
+            0.175,
+            0.725
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "passk_usersim_as_failure": {
+        "pass^1": {
+          "mean": 0.65,
+          "ci95": [
+            0.4,
+            0.875
+          ],
+          "n_tasks": 10
+        },
+        "pass^2": {
+          "mean": 0.5333333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.8
+          ],
+          "n_tasks": 10
+        },
+        "pass^4": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.7
+          ],
+          "n_tasks": 10
+        }
+      },
+      "per_task_successes": {
+        "create_task_1": [
+          4,
+          2
+        ],
+        "create_task_1_nl_eval": [
+          4,
+          3
+        ],
+        "create_task_1_with_env_assertions": [
+          4,
+          2
+        ],
+        "impossible_task_1": [
+          4,
+          3
+        ],
+        "update_task_1": [
+          4,
+          4
+        ],
+        "update_task_with_history_and_env_assertions": [
+          4,
+          4
+        ],
+        "update_task_with_initialization_actions": [
+          4,
+          4
+        ],
+        "update_task_with_initialization_data": [
+          4,
+          0
+        ],
+        "update_task_with_message_history": [
+          4,
+          4
+        ],
+        "update_task_with_user_tools": [
+          4,
+          0
+        ]
+      },
+      "terminations": {
+        "user_stop": 39,
+        "too_many_errors": 1
+      },
+      "user_sim_errors": {},
+      "agent_crashes": 0,
+      "cost_per_task": {
+        "llm_cache_hits": {
+          "mean": 6.575,
+          "ci95": [
+            5.075,
+            8.5
+          ]
+        },
+        "llm_live_calls": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "llm_cache_unknown": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "live_llm_seconds": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "agent_llm_calls": {
+          "mean": 3.4,
+          "ci95": [
+            2.475,
+            4.7
+          ]
+        },
+        "agent_prompt_tokens": {
+          "mean": 3112.675,
+          "ci95": [
+            1980.624375,
+            4898.879999999996
+          ]
+        },
+        "agent_completion_tokens": {
+          "mean": 121.075,
+          "ci95": [
+            74.925,
+            197.525625
+          ]
+        },
+        "agent_llm_seconds": {
+          "mean": 3.4217001894503483,
+          "ci95": [
+            2.1205778040752192,
+            5.539925777935613
+          ]
+        },
+        "user_llm_calls": {
+          "mean": 3.175,
+          "ci95": [
+            2.55,
+            3.85
+          ]
+        },
+        "agent_turns": {
+          "mean": 3.4,
+          "ci95": [
+            2.475,
+            4.7
+          ]
+        },
+        "i1_repairs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "i1_repaired": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wall_seconds": {
+          "mean": 0.015412810475027072,
+          "ci95": [
+            0.011812140373449439,
+            0.020378380219572136
+          ]
+        }
+      },
+      "trace_accounting": {
+        "cache_hits": 263,
+        "live_calls": 0,
+        "unknown_cache_status": 0,
+        "missing_traces": 0,
+        "cache_hit_rate": 1.0
+      },
+      "manifest": {
+        "agent_llm": "openai/qwen3-1.7b-q8_0",
+        "user_llm": "groq/openai/gpt-oss-120b",
+        "agent_temperature": 0.0,
+        "user_temperature": 1.0,
+        "trial_seeds": [
+          626729,
+          373753,
+          361454,
+          1567
+        ],
+        "git_commit": "9df021ab3bab67e7b7bdc01a5742a8dc2d59ead3"
+      }
+    }
+  },
+  "complete": true,
+  "paired_vs_base": {
+    "i1": {
+      "mean_diff_success_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 10,
+      "tasks_better": 0,
+      "tasks_worse": 0
+    }
+  }
+}
