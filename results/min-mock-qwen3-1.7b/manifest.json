@@ -1,0 +1,346 @@
+{
+  "conditions": {
+    "base": {
+      "created_utc": "2026-10-24T11:10:27.436965+00:00",
+      "git_commit": "9df021ab3bab67e7b7bdc01a5742a8dc2d59ead3",
+      "git_dirty": true,
+      "python": "3.12.4",
+      "packages": {
+        "tau2": "1.0.1",
+        "litellm": "1.82.6",
+        "jsonschema": "4.26.0",
+        "opentelemetry-sdk": "1.45.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "scipy": "1.18.1"
+      },
+      "hardware": {
+        "machine": "arm64",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "cpu": "Apple M2",
+        "mem_bytes": "8589934592"
+      },
+      "benchmark": {
+        "name": "tau2-bench",
+        "version": "1.0.1",
+        "commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+        "licence": "MIT (Sierra Research)"
+      },
+      "data": [
+        {
+          "path": "tau2/user_simulator/simulation_guidelines.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/user_simulator/simulation_guidelines.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 1449,
+          "sha256": "740a29dfa64d7bc08eea3bf7493575b914a63f744acbaf7f199ee07eddaf72d3",
+          "rows": null
+        },
+        {
+          "path": "tau2/user_simulator/simulation_guidelines_tools.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/user_simulator/simulation_guidelines_tools.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 2747,
+          "sha256": "cbf3d8a4d8642fd04e559862f1afef55d7dd4e6a7e727ca49e239023c599de0c",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 281,
+          "sha256": "8661f80b4c693bb15ef2fe6781d24a5765240d61fc74387c770133953f9113ea",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/user_db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/user_db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 203,
+          "sha256": "78d424b5177e430b7f483787a956ad3a6a0880e8e5b312be8e373b15c876d51f",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/policy.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/policy.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 278,
+          "sha256": "50ccbefac7c9ba77ce54131d61cfc6882f74b88ace66771115f9d867ec098203",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/policy_solo.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/policy_solo.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 224,
+          "sha256": "2608375977bdeedd9cf34ab437b213403c8e97e9929d5094338355a994ac0c86",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 14134,
+          "sha256": "0d8bcd14798bf2e6e082432147f62570c57b0897b4e4e388c95bb02ecbe5d8cf",
+          "rows": 10
+        },
+        {
+          "path": "tau2/domains/mock/split_tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/split_tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 416,
+          "sha256": "613c3298e6fd3cf03f71f848ecee519068eb4df54a1ceb28596f5aa443ee6581",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 2811616,
+          "sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/policy.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/policy.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 6699,
+          "sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 345982,
+          "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+          "rows": 114
+        },
+        {
+          "path": "tau2/domains/retail/split_tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/split_tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 3263,
+          "sha256": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+          "rows": null
+        }
+      ],
+      "user_sim_error_rule_version": 1,
+      "domain": "mock",
+      "task_ids": [
+        "create_task_1",
+        "create_task_1_with_env_assertions",
+        "create_task_1_nl_eval",
+        "update_task_1",
+        "update_task_with_message_history",
+        "update_task_with_initialization_data",
+        "update_task_with_initialization_actions",
+        "update_task_with_history_and_env_assertions",
+        "update_task_with_user_tools",
+        "impossible_task_1"
+      ],
+      "num_trials": 4,
+      "base_seed": 300,
+      "trial_seeds": [
+        626729,
+        373753,
+        361454,
+        1567
+      ],
+      "max_steps": 200,
+      "max_errors": 10,
+      "agent_model": "qwen3-1.7b",
+      "agent_llm": "openai/qwen3-1.7b-q8_0",
+      "agent_llm_args": {
+        "api_base": "http://127.0.0.1:8000/v1",
+        "temperature": 0.0,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      },
+      "agent_factory": "agentpass.agents.base:create_base_agent",
+      "user_llm": "groq/openai/gpt-oss-120b",
+      "user_llm_args": {
+        "temperature": 1.0,
+        "reasoning_effort": "low"
+      },
+      "agent_temperature": 0.0,
+      "user_temperature": 1.0,
+      "served_models": [
+        "qwen3-1.7b-q8_0"
+      ]
+    },
+    "i1": {
+      "created_utc": "2026-10-24T11:16:33.818276+00:00",
+      "git_commit": "9df021ab3bab67e7b7bdc01a5742a8dc2d59ead3",
+      "git_dirty": true,
+      "python": "3.12.4",
+      "packages": {
+        "tau2": "1.0.1",
+        "litellm": "1.82.6",
+        "jsonschema": "4.26.0",
+        "opentelemetry-sdk": "1.45.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "scipy": "1.18.1"
+      },
+      "hardware": {
+        "machine": "arm64",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "cpu": "Apple M2",
+        "mem_bytes": "8589934592"
+      },
+      "benchmark": {
+        "name": "tau2-bench",
+        "version": "1.0.1",
+        "commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+        "licence": "MIT (Sierra Research)"
+      },
+      "data": [
+        {
+          "path": "tau2/user_simulator/simulation_guidelines.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/user_simulator/simulation_guidelines.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 1449,
+          "sha256": "740a29dfa64d7bc08eea3bf7493575b914a63f744acbaf7f199ee07eddaf72d3",
+          "rows": null
+        },
+        {
+          "path": "tau2/user_simulator/simulation_guidelines_tools.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/user_simulator/simulation_guidelines_tools.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 2747,
+          "sha256": "cbf3d8a4d8642fd04e559862f1afef55d7dd4e6a7e727ca49e239023c599de0c",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 281,
+          "sha256": "8661f80b4c693bb15ef2fe6781d24a5765240d61fc74387c770133953f9113ea",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/user_db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/user_db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 203,
+          "sha256": "78d424b5177e430b7f483787a956ad3a6a0880e8e5b312be8e373b15c876d51f",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/policy.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/policy.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 278,
+          "sha256": "50ccbefac7c9ba77ce54131d61cfc6882f74b88ace66771115f9d867ec098203",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/policy_solo.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/policy_solo.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 224,
+          "sha256": "2608375977bdeedd9cf34ab437b213403c8e97e9929d5094338355a994ac0c86",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/mock/tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 14134,
+          "sha256": "0d8bcd14798bf2e6e082432147f62570c57b0897b4e4e388c95bb02ecbe5d8cf",
+          "rows": 10
+        },
+        {
+          "path": "tau2/domains/mock/split_tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/mock/split_tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 416,
+          "sha256": "613c3298e6fd3cf03f71f848ecee519068eb4df54a1ceb28596f5aa443ee6581",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/db.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/db.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 2811616,
+          "sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/policy.md",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/policy.md",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 6699,
+          "sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+          "rows": null
+        },
+        {
+          "path": "tau2/domains/retail/tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 345982,
+          "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+          "rows": 114
+        },
+        {
+          "path": "tau2/domains/retail/split_tasks.json",
+          "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/domains/retail/split_tasks.json",
+          "licence": "MIT (Sierra Research)",
+          "bytes": 3263,
+          "sha256": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+          "rows": null
+        }
+      ],
+      "user_sim_error_rule_version": 1,
+      "domain": "mock",
+      "task_ids": [
+        "create_task_1",
+        "create_task_1_with_env_assertions",
+        "create_task_1_nl_eval",
+        "update_task_1",
+        "update_task_with_message_history",
+        "update_task_with_initialization_data",
+        "update_task_with_initialization_actions",
+        "update_task_with_history_and_env_assertions",
+        "update_task_with_user_tools",
+        "impossible_task_1"
+      ],
+      "num_trials": 4,
+      "base_seed": 300,
+      "trial_seeds": [
+        626729,
+        373753,
+        361454,
+        1567
+      ],
+      "max_steps": 200,
+      "max_errors": 10,
+      "agent_model": "qwen3-1.7b",
+      "agent_llm": "openai/qwen3-1.7b-q8_0",
+      "agent_llm_args": {
+        "api_base": "http://127.0.0.1:8000/v1",
+        "temperature": 0.0,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      },
+      "agent_factory": "agentpass.agents.schema_repair:create_schema_repair_agent",
+      "user_llm": "groq/openai/gpt-oss-120b",
+      "user_llm_args": {
+        "temperature": 1.0,
+        "reasoning_effort": "low"
+      },
+      "agent_temperature": 0.0,
+      "user_temperature": 1.0,
+      "served_models": [
+        "qwen3-1.7b-q8_0"
+      ]
+    }
+  }
+}
