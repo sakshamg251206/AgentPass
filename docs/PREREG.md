@@ -36,3 +36,13 @@ bottom with a reason, never silently edited.
 
 ## Changes after the first run
 (none yet)
+
+
+## Post-run reporting additions — 2026-10-24
+
+After the completed mock run, added descriptive failure inventories, per-trial CSV,
+cache accounting, task-outcome figures and archive integrity checks. These are post hoc
+engineering/reporting additions; no rewards, exclusions, seeds, hypotheses or primary
+metric definitions were changed. Grader limitations are discussed in `CASE_STUDY.md`.
+New-run source fingerprints were added after collection and do not retroactively
+identify the dirty source tree used by the archived experiment.
