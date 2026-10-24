@@ -8,6 +8,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - run: uv sync --frozen
+      - run: uv sync --frozen --group dev
       - run: make data   # tau2-bench data (MIT) is downloaded, never committed
       - run: make check  # offline: no API keys, fake LLMs only
+      - run: make audit  # validate archived evidence, seeds, traces and checksums
+      - run: make report # regenerate derived figures and diagnostics without inference
