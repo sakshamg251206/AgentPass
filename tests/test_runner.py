@@ -93,3 +93,52 @@ def test_run_resume_and_offline_replay(tmp_path: Path) -> None:
     spans = otel.read_spans(tmp_path / "r1/traces/base/create_task_1__t0.jsonl")
     names = {s["name"] for s in spans}
     assert {"simulation", "agent.turn", "llm.call", "tool.call", "tool.result"} <= names
+
+
+def test_both_conditions_produce_report_artifacts(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    from agentpass import manifest
+
+    run_dir = tmp_path / "offline-integration"
+    for condition, factory in (
+        ("base", "agentpass.agents.base:create_base_agent"),
+        ("i1", "agentpass.agents.schema_repair:create_schema_repair_agent"),
+    ):
+        spec = _spec(run_dir, tmp_path / "cache", FakeLLM())
+        spec.condition = condition
+        spec.factory = factory
+        spec.num_trials = 4
+        manifest.update(
+            run_dir,
+            condition,
+            {
+                "num_trials": 4,
+                "task_ids": spec.task_ids,
+                "agent_llm": spec.agent_llm,
+                "user_llm": spec.user_llm,
+                "agent_temperature": 0.0,
+                "user_temperature": 1.0,
+                "trial_seeds": trial_seeds(300, 4),
+            },
+        )
+        assert run_condition(spec)["ran"] == 8
+    result = subprocess.run(
+        [sys.executable, "scripts/make_report.py", str(run_dir)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert summary["complete"] is True
+    assert set(summary["conditions"]) == {"base", "i1"}
+    assert all(s["n_records"] == 8 for s in summary["conditions"].values())
+    assert "pass^4" in (run_dir / "tables.md").read_text()
+    assert (run_dir / "figures/fig1_passk_curve.png").stat().st_size > 100
+    assert (run_dir / "figures/fig2_task_outcomes.png").stat().st_size > 100
+    diagnostics = json.loads((run_dir / "diagnostics.json").read_text())
+    assert len(diagnostics["conditions"]["base"]["trials"]) == 8
+    assert len((run_dir / "trials.csv").read_text().splitlines()) == 17
+    assert (run_dir / "failures.md").exists()
+    assert "Cache replay" in result.stdout
