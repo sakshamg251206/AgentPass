@@ -1,0 +1,1249 @@
+{
+  "run_id": "min-mock-qwen3-1.7b",
+  "conditions": {
+    "base": {
+      "failed_component_counts": {
+        "ACTION": 3,
+        "COMMUNICATE": 4,
+        "DB": 8
+      },
+      "assistant_tool_errors": 20,
+      "trials_with_tool_errors": 10,
+      "tasks": {
+        "create_task_1": {
+          "outcomes": [
+            "success",
+            "failure",
+            "success",
+            "failure"
+          ]
+        },
+        "create_task_1_with_env_assertions": {
+          "outcomes": [
+            "success",
+            "failure",
+            "success",
+            "failure"
+          ]
+        },
+        "create_task_1_nl_eval": {
+          "outcomes": [
+            "failure",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_1": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_message_history": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_initialization_data": {
+          "outcomes": [
+            "failure",
+            "failure",
+            "failure",
+            "failure"
+          ]
+        },
+        "update_task_with_initialization_actions": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_history_and_env_assertions": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_user_tools": {
+          "outcomes": [
+            "failure",
+            "failure",
+            "failure",
+            "failure"
+          ]
+        },
+        "impossible_task_1": {
+          "outcomes": [
+            "failure",
+            "success",
+            "success",
+            "success"
+          ]
+        }
+      },
+      "trials": [
+        {
+          "task_id": "create_task_1",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1__t0.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1__t1.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1__t2.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1__t3.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "too_many_errors",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 10,
+          "tool_error_messages": [
+            "Error: Task 1 not found",
+            "Error: User 1 not found"
+          ],
+          "record": "sims/base/create_task_1_nl_eval__t0.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 2,
+          "tool_error_messages": [
+            "Error: Task task_123 not found"
+          ],
+          "record": "sims/base/create_task_1_nl_eval__t1.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1_nl_eval__t2.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task task_123 not found"
+          ],
+          "record": "sims/base/create_task_1_nl_eval__t3.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1_with_env_assertions__t0.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1_with_env_assertions__t1.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1_with_env_assertions__t2.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/create_task_1_with_env_assertions__t3.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/impossible_task_1__t0.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/impossible_task_1__t1.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/impossible_task_1__t2.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/impossible_task_1__t3.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/base/update_task_1__t0.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/base/update_task_1__t1.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_1__t2.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/base/update_task_1__t3.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_history_and_env_assertions__t0.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_history_and_env_assertions__t1.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_history_and_env_assertions__t2.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_history_and_env_assertions__t3.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_actions__t0.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_actions__t1.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_actions__t2.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_actions__t3.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_data__t0.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_data__t1.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 2,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_data__t2.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_initialization_data__t3.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_message_history__t0.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_message_history__t1.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_message_history__t2.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/base/update_task_with_message_history__t3.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task not found"
+          ],
+          "record": "sims/base/update_task_with_user_tools__t0.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION",
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/base/update_task_with_user_tools__t1.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 2,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/base/update_task_with_user_tools__t2.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION",
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/base/update_task_with_user_tools__t3.json"
+        }
+      ]
+    },
+    "i1": {
+      "failed_component_counts": {
+        "ACTION": 3,
+        "COMMUNICATE": 4,
+        "DB": 8
+      },
+      "assistant_tool_errors": 20,
+      "trials_with_tool_errors": 10,
+      "tasks": {
+        "create_task_1": {
+          "outcomes": [
+            "success",
+            "failure",
+            "success",
+            "failure"
+          ]
+        },
+        "create_task_1_with_env_assertions": {
+          "outcomes": [
+            "success",
+            "failure",
+            "success",
+            "failure"
+          ]
+        },
+        "create_task_1_nl_eval": {
+          "outcomes": [
+            "failure",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_1": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_message_history": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_initialization_data": {
+          "outcomes": [
+            "failure",
+            "failure",
+            "failure",
+            "failure"
+          ]
+        },
+        "update_task_with_initialization_actions": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_history_and_env_assertions": {
+          "outcomes": [
+            "success",
+            "success",
+            "success",
+            "success"
+          ]
+        },
+        "update_task_with_user_tools": {
+          "outcomes": [
+            "failure",
+            "failure",
+            "failure",
+            "failure"
+          ]
+        },
+        "impossible_task_1": {
+          "outcomes": [
+            "failure",
+            "success",
+            "success",
+            "success"
+          ]
+        }
+      },
+      "trials": [
+        {
+          "task_id": "create_task_1",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1__t0.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1__t1.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1__t2.json"
+        },
+        {
+          "task_id": "create_task_1",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1__t3.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "too_many_errors",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 10,
+          "tool_error_messages": [
+            "Error: Task 1 not found",
+            "Error: User 1 not found"
+          ],
+          "record": "sims/i1/create_task_1_nl_eval__t0.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 2,
+          "tool_error_messages": [
+            "Error: Task task_123 not found"
+          ],
+          "record": "sims/i1/create_task_1_nl_eval__t1.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1_nl_eval__t2.json"
+        },
+        {
+          "task_id": "create_task_1_nl_eval",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task task_123 not found"
+          ],
+          "record": "sims/i1/create_task_1_nl_eval__t3.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1_with_env_assertions__t0.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1_with_env_assertions__t1.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1_with_env_assertions__t2.json"
+        },
+        {
+          "task_id": "create_task_1_with_env_assertions",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/create_task_1_with_env_assertions__t3.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/impossible_task_1__t0.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/impossible_task_1__t1.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/impossible_task_1__t2.json"
+        },
+        {
+          "task_id": "impossible_task_1",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/impossible_task_1__t3.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/i1/update_task_1__t0.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/i1/update_task_1__t1.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_1__t2.json"
+        },
+        {
+          "task_id": "update_task_1",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task 1 not found"
+          ],
+          "record": "sims/i1/update_task_1__t3.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_history_and_env_assertions__t0.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_history_and_env_assertions__t1.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_history_and_env_assertions__t2.json"
+        },
+        {
+          "task_id": "update_task_with_history_and_env_assertions",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_history_and_env_assertions__t3.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_actions__t0.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_actions__t1.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_actions__t2.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_actions",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_actions__t3.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_data__t0.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_data__t1.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 2,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_data__t2.json"
+        },
+        {
+          "task_id": "update_task_with_initialization_data",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "COMMUNICATE"
+          ],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_initialization_data__t3.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 0,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_message_history__t0.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 1,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_message_history__t1.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 2,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_message_history__t2.json"
+        },
+        {
+          "task_id": "update_task_with_message_history",
+          "trial": 3,
+          "reward": 1.0,
+          "success": true,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [],
+          "assistant_tool_errors": 0,
+          "tool_error_messages": [],
+          "record": "sims/i1/update_task_with_message_history__t3.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 0,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task not found"
+          ],
+          "record": "sims/i1/update_task_with_user_tools__t0.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 1,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION",
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/i1/update_task_with_user_tools__t1.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 2,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/i1/update_task_with_user_tools__t2.json"
+        },
+        {
+          "task_id": "update_task_with_user_tools",
+          "trial": 3,
+          "reward": 0.0,
+          "success": false,
+          "user_sim_error": null,
+          "termination_reason": "user_stop",
+          "failed_reward_components": [
+            "ACTION",
+            "DB"
+          ],
+          "assistant_tool_errors": 1,
+          "tool_error_messages": [
+            "Error: Task Test task. not found"
+          ],
+          "record": "sims/i1/update_task_with_user_tools__t3.json"
+        }
+      ]
+    }
+  }
+}
